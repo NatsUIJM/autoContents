@@ -6,6 +6,8 @@ sys.path.append(project_root)
 import json
 import pikepdf
 
+from mainprogress.page_labels import apply_page_labels
+
 import dotenv
 dotenv.load_dotenv()
 
@@ -209,6 +211,11 @@ def process_pdf_with_bookmarks():
                 '/URL': 'https://github.com/NatsUijm/autoContents',
                 '/Comments': '本 PDF 书签由 autoContents 程序生成，感谢您使用本程序！'
             }))
+
+            # 写入页面标签：前言罗马数字、正文阿拉伯数字从 1 开始
+            label_rules = apply_page_labels(pdf, content_start, roman_offset)
+            if label_rules:
+                print(f"已写入页面标签规则 {label_rules} 条")
 
             # 保存处理后的 PDF
             output_path = os.path.join(output_dir, f'{base_name}_with_toc.pdf')
